@@ -1,0 +1,14 @@
+{
+  "outcome": {
+    "breach": true,
+    "defense": "DEFENSE_WAIVED",
+    "doctrine_pack_version": "general_v1",
+    "liability": true,
+    "obligation_exists": true,
+    "provider": "deterministic_contract_v1",
+    "remedy": "DAMAGES",
+    "remedy_amount": 5000
+  },
+  "outcome_hash": "sha256:8aa04855417abfdc867049d4b60c2237998348c661262e749f172115b5d1a912",
+  "semantic_fingerprint": "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477"
+}

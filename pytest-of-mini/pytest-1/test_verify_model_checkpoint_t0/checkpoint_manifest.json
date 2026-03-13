@@ -1,0 +1,15 @@
+{
+  "include_lexglue": false,
+  "includes_weight_hashes": false,
+  "models": {
+    "demo/model_a": {
+      "config.json": "sha256:4e0ac8da3f571548e243535730777dcae88a0296a515bb1e6f69b58619934d8a",
+      "special_tokens_map.json": "sha256:d4f2fa68d25501d0a1b37a194cca28a18cb94b2fd3b9e85020bc95a9c7d4736f",
+      "tokenizer.json": "sha256:e8b87bf86343958421f392bea43fdd09829c810f91ab9f19c6f1907551a990d3",
+      "tokenizer_config.json": "sha256:25cbc34174eeda09e951c974d2f65f91f87e69fd0467c419871040aa63c2afd1",
+      "vocab.txt": "sha256:880553fca8fcea94e325ee2cfb48e5a985cc797f39a14cc6d3cedecfeb2ae4d2"
+    }
+  },
+  "models_root": "/Volumes/128/legal-gch/pytest-of-mini/pytest-1/test_verify_model_checkpoint_t0/models",
+  "schema_version": "1"
+}

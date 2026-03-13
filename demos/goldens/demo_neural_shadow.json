@@ -1,0 +1,26 @@
+{
+  "checkpoint_manifest_hash": "sha256:08430d5f41a6a2e0976fb8ffa39fc09df40bf7a6c6cdc8d4d7b992a072608db9",
+  "checkpoint_manifest_schema_version": "1",
+  "dataset_lock_hash": "sha256:ffc14bf2416775abc011ea6ee211fa361896c6fa680e0014e42caffb6fbc9541",
+  "dataset_lock_schema_version": "1",
+  "deterministic": true,
+  "evaluated_task_count": 0,
+  "evaluated_tasks": [],
+  "gate_overall_pass": false,
+  "pinned_file_count": 15,
+  "pinned_model_count": 3,
+  "pinned_models": [
+    "lexglue/case_hold",
+    "lexglue/ecthr_a",
+    "lexglue/ledgar"
+  ],
+  "required_shadow_tasks": [
+    "case_hold",
+    "ecthr_a",
+    "ledgar"
+  ],
+  "required_shadow_tasks_present": true,
+  "run_manifest_present": true,
+  "semantic_fingerprint": "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477",
+  "shadow_mode": "artifact_validated"
+}

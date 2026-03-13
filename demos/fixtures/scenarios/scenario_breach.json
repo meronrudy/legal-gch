@@ -1,0 +1,8 @@
+{
+  "incident_time": 0,
+  "awareness_time": 0,
+  "notification_time": 80,
+  "disclosure_time": null,
+  "breach_by_other_time": null,
+  "claimed_damages": 5000
+}

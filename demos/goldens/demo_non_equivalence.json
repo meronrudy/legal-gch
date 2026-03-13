@@ -1,0 +1,32 @@
+{
+  "jurisdiction": "GENERAL",
+  "outcomes": [
+    {
+      "breach": true,
+      "defense": "DEFENSE_WAIVED",
+      "doctrine_pack_version": "general_v1",
+      "liability": true,
+      "obligation_exists": true,
+      "provider": "deterministic_contract_v1",
+      "remedy": "DAMAGES",
+      "remedy_amount": 5000
+    },
+    {
+      "breach": false,
+      "defense": "DEFENSE_PRESERVED",
+      "doctrine_pack_version": "general_v1",
+      "liability": false,
+      "obligation_exists": false,
+      "provider": "deterministic_contract_v1",
+      "remedy": "NONE",
+      "remedy_amount": 0
+    }
+  ],
+  "outcomes_equal": false,
+  "reason_code": "MODALITY_DELTA",
+  "semantic_fingerprints": [
+    "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477",
+    "sha256:76122696e91e8c337cda19b891a8f0b1725a30e3a47caf959d33650bda95309c"
+  ],
+  "semantic_fingerprints_equal": false
+}

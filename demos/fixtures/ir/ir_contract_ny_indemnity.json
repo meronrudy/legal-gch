@@ -1,0 +1,28 @@
+{
+  "jurisdiction": "CONTRACT_NY",
+  "atoms": [
+    {
+      "id": "ny_ind_1",
+      "actor": "Vendor",
+      "modality": "MUST",
+      "action": "defend_and_indemnify",
+      "object": "third_party_claims",
+      "recipient": "Purchaser",
+      "trigger": "OCCURRENCE",
+      "deadline": {
+        "DURATION": 15
+      },
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": null,
+      "clauses": []
+    }
+  ],
+  "defs": [
+    [
+      "third_party_claims",
+      "claims by third parties arising from contract breach"
+    ]
+  ]
+}

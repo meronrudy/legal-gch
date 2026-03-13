@@ -1,0 +1,24 @@
+{
+  "jurisdiction": "GENERAL",
+  "atoms": [
+    {
+      "id": "conf1",
+      "actor": "Vendor",
+      "modality": "MUST_NOT",
+      "action": "disclose",
+      "object": "trade_secrets",
+      "recipient": "Customer",
+      "trigger": "OCCURRENCE",
+      "deadline": {"DURATION": 0},
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": {
+        "confidentiality_object": "trade_secrets",
+        "disclosure_triggers": ["OCCURRENCE"]
+      },
+      "clauses": []
+    }
+  ],
+  "defs": []
+}

@@ -1,0 +1,70 @@
+### General Clause Rules (Confidentiality + Indemnity + Limitation)
+
+# Confidentiality Clause Rules
+declaration scope Confidentiality:
+
+  context actor : party
+  context confidential_object : string
+  context allowed_triggers : disclosure_trigger list
+  context actual_trigger : disclosure_trigger option
+  context disclosure_time : integer option
+  context jurisdiction : string
+
+  declaration scope Obligation:
+    definition obligation_exists : boolean = true
+
+  declaration scope Breach:
+    definition breach : boolean under condition obligation_exists:
+      match disclosure_time with
+      | some _ ->
+          if jurisdiction = "GDPR_EU" then
+            not (actual_trigger in allowed_triggers)
+          else
+            not (actual_trigger in allowed_triggers)
+      | none -> false
+
+  declaration scope Outcome:
+    definition remedy : remedies under condition breach:
+      InjunctiveRelief
+
+    definition amount : integer = 0
+
+# Indemnity Clause Rules
+declaration scope Indemnity:
+
+  context indemnitor : party
+  context indemnitee : party
+  context trigger_event : string
+  context trigger_occurred : boolean
+  context payment_amount : integer
+
+  declaration scope Obligation:
+    definition obligation_exists : boolean = true
+
+  declaration scope Liability:
+    definition liability : boolean under condition obligation_exists and trigger_occurred:
+      true
+
+  declaration scope Outcome:
+    definition remedy : remedies under condition liability:
+      Damages
+
+    definition amount : integer under condition liability:
+      payment_amount
+
+# Limitation of Liability Clause Rules
+declaration scope Limitation:
+
+  context limitation_cap : integer
+  context claimed_damages : integer
+  context jurisdiction : string
+
+  declaration scope Outcome:
+    definition effective_amount : integer =
+      if claimed_damages > limitation_cap then
+        if jurisdiction = "CONTRACT_NY" then
+          limitation_cap
+        else
+          limitation_cap
+      else
+        claimed_damages

@@ -1,0 +1,10 @@
+-Q 1-core kernel.core
+-Q 2-evaluation kernel.evaluation
+-Q 3-proofs kernel.proofs
+1-core/basic/CourtOutcome.v
+1-core/basic/Scenario.v
+1-core/definitions/GenericClauses.v
+1-core/definitions/NormativeIR.v
+2-evaluation/Evaluator.v
+2-evaluation/Invariance.v
+3-proofs/InvarianceRegression.v

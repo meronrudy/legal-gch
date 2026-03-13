@@ -1,0 +1,272 @@
+name: CI/CD Pipeline
+
+on:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    branches: [ main, master ]
+  schedule:
+    - cron: "0 2 * * *"
+
+jobs:
+  demo-pr:
+    name: Demo Gate · PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('7-services/requirements_api.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r 7-services/requirements_api.txt
+          pip install pytest
+
+      - name: Install Coq + Opam
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coq opam
+
+      - name: Cache opam
+        uses: actions/cache@v4
+        with:
+          path: ~/.opam
+          key: ${{ runner.os }}-opam-${{ hashFiles('4-catala/*.catala_en') }}
+          restore-keys: |
+            ${{ runner.os }}-opam-
+
+      - name: Install Catala (opam)
+        run: |
+          opam init -y --disable-sandboxing
+          eval $(opam env)
+          opam install -y catala
+
+      - name: Run demo suite (PR gate)
+        env:
+          DEMO_STRICT: "1"
+          DEMO_CI_GATE: "pr"
+          DEMO_GOLDEN_GATE: "pr"
+          CATALA_ENABLE_EXEC: "0"
+          CERTIFICATE_ENCRYPTION_KEY: ${{ secrets.CERTIFICATE_ENCRYPTION_KEY }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        run: |
+          eval $(opam env)
+          python3 scripts/check_required_secrets.py
+          python3 scripts/check_contract_sync.py
+          python3 scripts/verify_checkpoint_manifest.py
+          python3 scripts/validate_db_schema_version.py --strict
+          python3 scripts/validate_coq_kernel.py --strict
+          python3 scripts/verify_certificate_compatibility.py --strict
+          python3 scripts/validate_fixture_registry.py --strict
+          python3 scripts/validate_doctrine_packs.py --strict
+          python3 scripts/validate_infra_manifests.py
+          python3 scripts/validate_secrets_config.py
+          python3 scripts/validate_alert_rules.py
+          python3 scripts/run_all_demos.py --gate pr
+          python3 -m pytest -q tests/test_demos.py tests/test_goldens.py tests/test_api_contracts.py tests/test_governance.py tests/test_doctrine_packs.py tests/test_infra_validation.py tests/test_checkpoint_integrity.py tests/test_catala_payload_mapping.py tests/test_coq_validation.py tests/test_db_schema_version.py tests/test_certificate_compatibility.py tests/test_fixture_registry.py
+          python3 scripts/verify_determinism.py --demo ir_roundtrip --runs 5
+          python3 scripts/verify_determinism.py --demo coq_certification --runs 5
+
+  demo-merge:
+    name: Demo Gate · Merge
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('7-services/requirements_api.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r 7-services/requirements_api.txt
+          pip install pytest
+
+      - name: Install Coq + Opam
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coq opam
+
+      - name: Cache opam
+        uses: actions/cache@v4
+        with:
+          path: ~/.opam
+          key: ${{ runner.os }}-opam-${{ hashFiles('4-catala/*.catala_en') }}
+          restore-keys: |
+            ${{ runner.os }}-opam-
+
+      - name: Install Catala (opam)
+        run: |
+          opam init -y --disable-sandboxing
+          eval $(opam env)
+          opam install -y catala
+
+      - name: Run demo suite (Merge gate)
+        env:
+          DEMO_STRICT: "1"
+          DEMO_CI_GATE: "merge"
+          DEMO_GOLDEN_GATE: "merge"
+          CATALA_ENABLE_EXEC: "1"
+          CERTIFICATE_ENCRYPTION_KEY: ${{ secrets.CERTIFICATE_ENCRYPTION_KEY }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        run: |
+          eval $(opam env)
+          python3 scripts/check_required_secrets.py
+          python3 scripts/check_contract_sync.py
+          python3 scripts/verify_checkpoint_manifest.py
+          python3 scripts/validate_db_schema_version.py --strict
+          python3 scripts/validate_coq_kernel.py --strict
+          python3 scripts/verify_certificate_compatibility.py --strict
+          python3 scripts/validate_fixture_registry.py --strict
+          python3 scripts/validate_doctrine_packs.py --strict --enable-exec --require-exec
+          python3 scripts/validate_infra_manifests.py
+          python3 scripts/validate_secrets_config.py
+          python3 scripts/validate_alert_rules.py
+          python3 scripts/run_all_demos.py --gate merge
+          python3 -m pytest -q tests/test_demos.py tests/test_goldens.py tests/test_api_contracts.py tests/test_governance.py tests/test_doctrine_packs.py tests/test_infra_validation.py tests/test_checkpoint_integrity.py tests/test_catala_payload_mapping.py tests/test_coq_validation.py tests/test_db_schema_version.py tests/test_certificate_compatibility.py tests/test_fixture_registry.py
+          python3 scripts/verify_determinism.py --demo api_ui_smoke --runs 5
+
+      - name: Install Streamlit (Merge UI smoke)
+        run: |
+          python -m pip install streamlit bleach prometheus-client python-logstash-async
+
+      - name: Run Headless UI smoke (Merge)
+        run: |
+          python3 scripts/run_ui_smoke.py --timeout 120
+
+  demo-nightly:
+    name: Demo Gate · Nightly
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('7-services/requirements_api.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r 7-services/requirements_api.txt
+          pip install pytest
+
+      - name: Install Coq + Opam
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coq opam
+
+      - name: Cache opam
+        uses: actions/cache@v4
+        with:
+          path: ~/.opam
+          key: ${{ runner.os }}-opam-${{ hashFiles('4-catala/*.catala_en') }}
+          restore-keys: |
+            ${{ runner.os }}-opam-
+
+      - name: Install Catala (opam)
+        run: |
+          opam init -y --disable-sandboxing
+          eval $(opam env)
+          opam install -y catala
+
+      - name: Run demo suite (Nightly gate)
+        env:
+          DEMO_STRICT: "1"
+          DEMO_CI_GATE: "nightly"
+          DEMO_GOLDEN_GATE: "nightly"
+          CATALA_ENABLE_EXEC: "1"
+          CERTIFICATE_ENCRYPTION_KEY: ${{ secrets.CERTIFICATE_ENCRYPTION_KEY }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        run: |
+          eval $(opam env)
+          python3 scripts/check_required_secrets.py
+          python3 scripts/check_contract_sync.py
+          python3 scripts/verify_checkpoint_manifest.py
+          python3 scripts/validate_db_schema_version.py --strict
+          python3 scripts/validate_coq_kernel.py --strict
+          python3 scripts/verify_certificate_compatibility.py --strict
+          python3 scripts/validate_fixture_registry.py --strict
+          python3 scripts/validate_doctrine_packs.py --strict --enable-exec --require-exec
+          python3 scripts/validate_infra_manifests.py
+          python3 scripts/validate_secrets_config.py
+          python3 scripts/validate_alert_rules.py
+          python3 scripts/run_all_demos.py --gate nightly --include-nondeterministic
+          python3 -m pytest -q tests/test_demos.py tests/test_goldens.py tests/test_api_contracts.py tests/test_governance.py tests/test_doctrine_packs.py tests/test_infra_validation.py tests/test_checkpoint_integrity.py tests/test_catala_payload_mapping.py tests/test_coq_validation.py tests/test_db_schema_version.py tests/test_certificate_compatibility.py tests/test_fixture_registry.py
+          python3 scripts/verify_determinism.py --demo paraphrase_invariance --runs 5
+          python3 scripts/verify_determinism.py --demo failure_semantics --runs 5
+
+      - name: Install Streamlit (Nightly UI smoke)
+        run: |
+          python -m pip install streamlit bleach prometheus-client python-logstash-async
+
+      - name: Run Headless UI smoke (Nightly)
+        run: |
+          python3 scripts/run_ui_smoke.py --timeout 120
+
+  deploy:
+    name: Deploy (Cloud Run)
+    needs: demo-merge
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v1
+
+      - name: Configure Docker to use gcloud as a credential helper
+        run: gcloud auth configure-docker --quiet
+
+      - name: Build and push Docker image
+        run: |
+          docker build -f Dockerfile.streamlit -t gcr.io/${{ secrets.GCP_PROJECT_ID }}/streamlit-app:$GITHUB_SHA .
+          docker push gcr.io/${{ secrets.GCP_PROJECT_ID }}/streamlit-app:$GITHUB_SHA
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy streamlit-app \
+            --image gcr.io/${{ secrets.GCP_PROJECT_ID }}/streamlit-app:$GITHUB_SHA \
+            --platform managed \
+            --region us-central1 \
+            --allow-unauthenticated \
+            --set-env-vars API_KEY=${{ secrets.API_KEY }},SECRET_TOKEN=${{ secrets.SECRET_TOKEN }}

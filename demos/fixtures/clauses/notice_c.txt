@@ -1,0 +1,1 @@
+Vendor is required to notify Customer about a security incident no later than 72 hours after awareness.

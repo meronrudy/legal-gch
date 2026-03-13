@@ -1,0 +1,33 @@
+{
+  "jurisdiction": "GDPR_EU",
+  "atoms": [
+    {
+      "id": "gdpr_transfer_1",
+      "actor": "Processor",
+      "modality": "MUST_NOT",
+      "action": "transfer",
+      "object": "personal_data",
+      "recipient": "ThirdCountryEntity",
+      "trigger": "OCCURRENCE",
+      "deadline": {
+        "DURATION": 0
+      },
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": {
+        "confidentiality_object": "personal_data",
+        "disclosure_triggers": [
+          "DISCOVERY"
+        ]
+      },
+      "clauses": []
+    }
+  ],
+  "defs": [
+    [
+      "third_country_transfer",
+      "transfer outside approved jurisdiction"
+    ]
+  ]
+}

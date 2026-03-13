@@ -1,0 +1,31 @@
+{
+  "jurisdiction": "CONTRACT_NY",
+  "atoms": [
+    {
+      "id": "ny_lim_1",
+      "actor": "Vendor",
+      "modality": "MUST",
+      "action": "limit_liability",
+      "object": "aggregate_damages",
+      "recipient": "Customer",
+      "trigger": "OCCURRENCE",
+      "deadline": {
+        "DURATION": 0
+      },
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": null,
+      "clauses": [],
+      "lim_info": {
+        "limitation_cap": 100000
+      }
+    }
+  ],
+  "defs": [
+    [
+      "aggregate_damages",
+      "total damages across all claims"
+    ]
+  ]
+}

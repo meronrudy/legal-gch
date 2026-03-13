@@ -1,0 +1,43 @@
+{
+  "invalid_jurisdiction_error": {
+    "details": {
+      "jurisdiction": "UNKNOWN"
+    },
+    "deterministic": true,
+    "error_class": "validation",
+    "error_code": "INVALID_JURISDICTION",
+    "message": "Jurisdiction tag invalid",
+    "semantic_fingerprint": "sha256:fa0ee3916dd134b32b549bb92af1ff0e17c27d4116198536e3159c2c9581ed41"
+  },
+  "jurisdictions": [
+    "GENERAL",
+    "CONTRACT_NY"
+  ],
+  "outcomes": [
+    {
+      "breach": true,
+      "defense": "DEFENSE_WAIVED",
+      "doctrine_pack_version": "general_v1",
+      "liability": true,
+      "obligation_exists": true,
+      "provider": "deterministic_contract_v1",
+      "remedy": "DAMAGES",
+      "remedy_amount": 5000
+    },
+    {
+      "breach": true,
+      "defense": "DEFENSE_WAIVED",
+      "doctrine_pack_version": "contract_ny_v1",
+      "liability": true,
+      "obligation_exists": true,
+      "provider": "deterministic_contract_v1",
+      "remedy": "DAMAGES",
+      "remedy_amount": 5000
+    }
+  ],
+  "outcomes_equal": false,
+  "semantic_fingerprints": [
+    "sha256:37c783de7702504dd45399157cc7b56b9b8fe349812d9a9fba659c1c2f41fb9c",
+    "sha256:96ff831b83ff8291c385e6f48304f319b44b3e122601592708e4e2c7fd3d92c2"
+  ]
+}

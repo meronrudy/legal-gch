@@ -1,0 +1,18 @@
+{
+  "input_formats": [
+    "text",
+    "json",
+    "xml"
+  ],
+  "input_hashes": [
+    "sha256:a9666bf0b19ae50eba1477441601a6d12e5c7d243a0f14cee0ddea5dab9b394c",
+    "sha256:c28015ad8b0259dd025c7a4b33dffbd62b59a3222bce5c041f95983fd620b571",
+    "sha256:aa3f580a6dbeec09e5ab72bf91b0658fd0e636044164351e4058866e267c7bc4"
+  ],
+  "semantic_fingerprints": [
+    "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477",
+    "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477",
+    "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477"
+  ],
+  "semantic_fingerprints_equal": true
+}

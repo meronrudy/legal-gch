@@ -1,0 +1,159 @@
+{
+  "version": "1",
+  "demos": [
+    {
+      "name": "ir_roundtrip",
+      "module": "demos.demo_ir_roundtrip",
+      "lane": "A",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_ir_roundtrip.json",
+      "required_tools": [],
+      "deterministic": true,
+      "ci_gate": "pr",
+      "feature_tags": ["normative_ir", "canonicalization", "schema_validation"]
+    },
+    {
+      "name": "outcome_eval",
+      "module": "demos.demo_outcome_eval",
+      "lane": "A",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_outcome_eval.json",
+      "required_tools": ["catala"],
+      "deterministic": true,
+      "ci_gate": "pr",
+      "feature_tags": ["court_outcome_surface", "evaluation"]
+    },
+    {
+      "name": "coq_certification",
+      "module": "demos.demo_coq_certification",
+      "lane": "A",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_coq_certification.json",
+      "required_tools": ["coq"],
+      "deterministic": true,
+      "ci_gate": "pr",
+      "feature_tags": ["certificate_pipeline", "coq"]
+    },
+    {
+      "name": "catala_validation",
+      "module": "demos.demo_catala_validation",
+      "lane": "A",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_catala_validation.json",
+      "required_tools": ["catala"],
+      "deterministic": true,
+      "ci_gate": "pr",
+      "feature_tags": ["catala", "validation"]
+    },
+    {
+      "name": "paraphrase_invariance",
+      "module": "demos.demo_paraphrase_invariance",
+      "lane": "B",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_paraphrase_invariance.json",
+      "required_tools": ["coq", "catala"],
+      "deterministic": true,
+      "ci_gate": "pr",
+      "feature_tags": ["invariance", "paraphrase"]
+    },
+    {
+      "name": "non_equivalence",
+      "module": "demos.demo_non_equivalence",
+      "lane": "B",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_non_equivalence.json",
+      "required_tools": ["catala"],
+      "deterministic": true,
+      "ci_gate": "pr",
+      "feature_tags": ["non_equivalence", "diagnostics"]
+    },
+    {
+      "name": "certificate_reuse",
+      "module": "demos.demo_certificate_reuse",
+      "lane": "B",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_certificate_reuse.json",
+      "required_tools": ["coq"],
+      "deterministic": true,
+      "ci_gate": "pr",
+      "feature_tags": ["certificate_reuse", "audit"]
+    },
+    {
+      "name": "jurisdiction_switch",
+      "module": "demos.demo_jurisdiction_switch",
+      "lane": "B",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_jurisdiction_switch.json",
+      "required_tools": ["catala"],
+      "deterministic": true,
+      "ci_gate": "merge",
+      "feature_tags": ["jurisdiction_routing"]
+    },
+    {
+      "name": "input_format_parity",
+      "module": "demos.demo_input_format_parity",
+      "lane": "B",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_input_format_parity.json",
+      "required_tools": [],
+      "deterministic": true,
+      "ci_gate": "merge",
+      "feature_tags": ["input_adapters", "parity"]
+    },
+    {
+      "name": "output_format_parity",
+      "module": "demos.demo_output_format_parity",
+      "lane": "B",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_output_format_parity.json",
+      "required_tools": [],
+      "deterministic": true,
+      "ci_gate": "merge",
+      "feature_tags": ["output_adapters", "parity"]
+    },
+    {
+      "name": "failure_semantics",
+      "module": "demos.demo_failure_semantics",
+      "lane": "B",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_failure_semantics.json",
+      "required_tools": [],
+      "deterministic": true,
+      "ci_gate": "pr",
+      "feature_tags": ["failure_taxonomy"]
+    },
+    {
+      "name": "api_ui_smoke",
+      "module": "demos.demo_api_ui_smoke",
+      "lane": "B",
+      "demo_version": "1",
+      "golden": "demos/goldens/demo_api_ui_smoke.json",
+      "required_tools": [],
+      "deterministic": true,
+      "ci_gate": "merge",
+      "feature_tags": ["api", "ui"]
+    },
+    {
+      "name": "neural_shadow",
+      "module": "demos.demo_neural_shadow",
+      "lane": "C",
+      "demo_version": "2",
+      "golden": "demos/goldens/demo_neural_shadow.json",
+      "required_tools": [],
+      "deterministic": true,
+      "ci_gate": "nightly",
+      "feature_tags": ["neural_shadow"]
+    },
+    {
+      "name": "perf_smoke",
+      "module": "demos.demo_perf_smoke",
+      "lane": "D",
+      "demo_version": "2",
+      "golden": "demos/goldens/demo_perf_smoke.json",
+      "required_tools": [],
+      "deterministic": false,
+      "ci_gate": "nightly",
+      "feature_tags": ["performance"]
+    }
+  ]
+}

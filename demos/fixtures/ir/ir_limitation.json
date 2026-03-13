@@ -1,0 +1,24 @@
+{
+  "jurisdiction": "GENERAL",
+  "atoms": [
+    {
+      "id": "limit1",
+      "actor": "Vendor",
+      "modality": "MUST",
+      "action": "indemnify",
+      "object": "losses",
+      "recipient": "Customer",
+      "trigger": "OCCURRENCE",
+      "deadline": {"DURATION": 30},
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": null,
+      "clauses": [],
+      "lim_info": {
+        "limitation_cap": 1000
+      }
+    }
+  ],
+  "defs": []
+}

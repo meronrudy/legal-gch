@@ -1,0 +1,17 @@
+{
+  "features": {
+    "normative_ir": ["ir_roundtrip", "input_format_parity"],
+    "court_outcome_surface": ["outcome_eval", "paraphrase_invariance"],
+    "certificate_pipeline": ["coq_certification", "certificate_reuse"],
+    "jurisdiction_routing": ["jurisdiction_switch"],
+    "failure_taxonomy": ["failure_semantics"],
+    "api_surface": ["api_ui_smoke"],
+    "catala_validation": ["catala_validation"],
+    "output_realization": ["output_format_parity", "api_ui_smoke"],
+    "paraphrase_invariance": ["paraphrase_invariance"],
+    "non_equivalence": ["non_equivalence"],
+    "certificate_reuse": ["certificate_reuse"],
+    "input_parity": ["input_format_parity"],
+    "output_parity": ["output_format_parity"]
+  }
+}

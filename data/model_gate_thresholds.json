@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "tasks": {
+    "ledgar": {
+      "metric": "eval_accuracy",
+      "min": 0.8
+    },
+    "ecthr_a": {
+      "metric": "eval_micro_f1",
+      "min": 0.65
+    },
+    "case_hold": {
+      "metric": "eval_accuracy",
+      "min": 0.7
+    }
+  }
+}

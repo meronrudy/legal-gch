@@ -1,0 +1,16 @@
+### CONTRACT_NY Doctrine Pack (Limitation focus)
+
+# Limitation of Liability Clause Rules
+
+declaration scope Limitation:
+
+  context limitation_cap : integer
+  context claimed_damages : integer
+  context jurisdiction : string
+
+  declaration scope Outcome:
+    definition effective_amount : integer =
+      if claimed_damages > limitation_cap then
+        limitation_cap
+      else
+        claimed_damages

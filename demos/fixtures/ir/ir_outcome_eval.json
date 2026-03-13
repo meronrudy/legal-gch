@@ -1,0 +1,21 @@
+{
+  "jurisdiction": "GENERAL",
+  "atoms": [
+    {
+      "id": "notice1",
+      "actor": "Vendor",
+      "modality": "MUST",
+      "action": "notify",
+      "object": "security_incident",
+      "recipient": "Customer",
+      "trigger": "AWARENESS",
+      "deadline": {"DURATION": 72},
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": null,
+      "clauses": []
+    }
+  ],
+  "defs": []
+}

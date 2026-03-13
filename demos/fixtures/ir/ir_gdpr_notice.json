@@ -1,0 +1,28 @@
+{
+  "jurisdiction": "GDPR_EU",
+  "atoms": [
+    {
+      "id": "gdpr_notice_1",
+      "actor": "Controller",
+      "modality": "MUST",
+      "action": "notify",
+      "object": "supervisory_authority",
+      "recipient": "DataSubject",
+      "trigger": "AWARENESS",
+      "deadline": {
+        "DURATION": 72
+      },
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": null,
+      "clauses": []
+    }
+  ],
+  "defs": [
+    [
+      "supervisory_authority",
+      "competent data protection authority"
+    ]
+  ]
+}

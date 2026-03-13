@@ -1,0 +1,7 @@
+{
+  "include_lexglue": false,
+  "includes_weight_hashes": false,
+  "models": {},
+  "models_root": "/Volumes/128/legal-gch/pytest-of-mini/pytest-0/test_verify_model_checkpoint_r0/models",
+  "schema_version": "1"
+}

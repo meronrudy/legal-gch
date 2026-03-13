@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "minimum_per_jurisdiction": 2,
+  "jurisdictions": {
+    "GENERAL": [
+      "demos/fixtures/ir/ir_base_confidentiality.json",
+      "demos/fixtures/ir/ir_outcome_eval.json",
+      "demos/fixtures/ir/ir_limitation.json",
+      "demos/fixtures/ir/ir_general_indemnity.json"
+    ],
+    "GDPR_EU": [
+      "demos/fixtures/ir/ir_gdpr_confidentiality.json",
+      "demos/fixtures/ir/ir_gdpr_notice.json",
+      "demos/fixtures/ir/ir_gdpr_transfer_restriction.json"
+    ],
+    "CONTRACT_NY": [
+      "demos/fixtures/ir/ir_contract_ny_indemnity.json",
+      "demos/fixtures/ir/ir_contract_ny_limitation.json"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "certificate_status": true,
+  "processing_id": "00000000-0000-0000-0000-000000000001",
+  "semantic_fingerprint": "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477",
+  "status_chain": {
+    "certificate": 200,
+    "ir": 200,
+    "login": 200,
+    "outcome": 200,
+    "process": 200,
+    "realized_text": 200,
+    "register": 200,
+    "upload": 200
+  },
+  "ui_sections_present": true,
+  "ui_source_hash": "sha256:528df2d55c67c8e952cfdd4bb071f93b2ed46e9e00e72bcf5ed222c688fb3dd8"
+}

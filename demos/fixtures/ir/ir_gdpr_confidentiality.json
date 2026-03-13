@@ -1,0 +1,24 @@
+{
+  "jurisdiction": "GDPR_EU",
+  "atoms": [
+    {
+      "id": "gdpr_conf1",
+      "actor": "Processor",
+      "modality": "MUST_NOT",
+      "action": "disclose",
+      "object": "personal_data",
+      "recipient": "ThirdParty",
+      "trigger": "DISCOVERY",
+      "deadline": {"DURATION": 0},
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": {
+        "confidentiality_object": "personal_data",
+        "disclosure_triggers": ["DISCOVERY"]
+      },
+      "clauses": []
+    }
+  ],
+  "defs": []
+}

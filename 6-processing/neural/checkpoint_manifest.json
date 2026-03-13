@@ -1,0 +1,29 @@
+{
+  "include_lexglue": true,
+  "includes_weight_hashes": false,
+  "models": {
+    "lexglue/case_hold": {
+      "config.json": "sha256:f859602453fedf1ac7f01a27c53716b2d3e269be0548211b15f3047c5cc031e0",
+      "special_tokens_map.json": "sha256:b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "tokenizer.json": "sha256:748b33bb35e7b2b1deb1fba79cf9dbf616fe0f8329ab7c7a880e123d8a0f1f13",
+      "tokenizer_config.json": "sha256:7b082b48a08a0b5c5939d99472e33addce3d96202155e33f7928cecd171186a0",
+      "vocab.txt": "sha256:3aaa02f2e3a397eee0f813caa567c87cddab1045a4a6b8ac6261f0cc799efb8f"
+    },
+    "lexglue/ecthr_a": {
+      "config.json": "sha256:74d4f2da23de7bab405cadae4394cf72b7fc5470c8175e99742521fe9321020f",
+      "special_tokens_map.json": "sha256:b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "tokenizer.json": "sha256:748b33bb35e7b2b1deb1fba79cf9dbf616fe0f8329ab7c7a880e123d8a0f1f13",
+      "tokenizer_config.json": "sha256:7b082b48a08a0b5c5939d99472e33addce3d96202155e33f7928cecd171186a0",
+      "vocab.txt": "sha256:3aaa02f2e3a397eee0f813caa567c87cddab1045a4a6b8ac6261f0cc799efb8f"
+    },
+    "lexglue/ledgar": {
+      "config.json": "sha256:b471a3cf92e47670b0e48d3a2aa1f3629c768f3296d7187a968d160bec814493",
+      "special_tokens_map.json": "sha256:b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "tokenizer.json": "sha256:1afc7b0fa32bc2001926186b8452c6f8204a82fc9ae8205b088e22854fe5cafb",
+      "tokenizer_config.json": "sha256:7b082b48a08a0b5c5939d99472e33addce3d96202155e33f7928cecd171186a0",
+      "vocab.txt": "sha256:3aaa02f2e3a397eee0f813caa567c87cddab1045a4a6b8ac6261f0cc799efb8f"
+    }
+  },
+  "models_root": "/Volumes/128/legal-gch/6-processing/neural/models",
+  "schema_version": "1"
+}

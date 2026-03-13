@@ -1,0 +1,28 @@
+### GDPR_EU Doctrine Pack (Confidentiality focus)
+
+# GDPR Confidentiality Clause Rules
+
+declaration scope Confidentiality:
+
+  context actor : party
+  context confidential_object : string
+  context allowed_triggers : disclosure_trigger list
+  context actual_trigger : disclosure_trigger option
+  context disclosure_time : integer option
+  context jurisdiction : string
+
+  declaration scope Obligation:
+    definition obligation_exists : boolean = true
+
+  declaration scope Breach:
+    definition breach : boolean under condition obligation_exists:
+      match disclosure_time with
+      | some _ ->
+          not (actual_trigger in allowed_triggers)
+      | none -> false
+
+  declaration scope Outcome:
+    definition remedy : remedies under condition breach:
+      InjunctiveRelief
+
+    definition amount : integer = 0

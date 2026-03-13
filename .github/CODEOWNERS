@@ -1,0 +1,9 @@
+# Contract-critical ownership (replace @mini with your GitHub handle/team)
+
+/docs/RFC-0001-Coq-Certified-Legal-AI-Master-Spec.md @mini
+/docs/Golden-Governance.md @mini
+/docs/Contract-Change-Checklist.md @mini
+/demos/manifest.json @mini
+/demos/endpoint_matrix.json @mini
+/demos/goldens/manifest_lock.json @mini
+/.github/workflows/ci-cd.yml @mini

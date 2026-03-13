@@ -1,0 +1,19 @@
+{
+  "demo_hashes": {
+    "api_ui_smoke": "sha256:a097a304962c96576912f4e2efdec7ed3efc98f6d4436f107230909139257295",
+    "catala_validation": "sha256:e8f2206adb1e54384c68bbc97c50db5ebb194ab1326351369001ebfe8baf1aef",
+    "certificate_reuse": "sha256:27d9a55a1a08afd4ae70356ecabf5c3d7dca1f558c0f6f397d12146e980098e0",
+    "coq_certification": "sha256:9bc136cafe2c4d6b1e34d4f46f0975504e96da19fff4cff45f8b8bc675764044",
+    "failure_semantics": "sha256:8b75fdd4b20f80bd3fcd3f23c5bca78fc6ce1d5f09d8eee2dce9278a194e4049",
+    "input_format_parity": "sha256:07ff5c2c22fffa34cbdbff643cf089179de36f2023441e785eb981e7c5789e9b",
+    "ir_roundtrip": "sha256:86d2e1b5efdb75719814ff9cb68a543b69d7d41df83fd9afdb57a184ab4688e1",
+    "jurisdiction_switch": "sha256:aa03cfa17fa3617f8d53c9ccc5419525c838db37d684bfe4d10ef83890ac521f",
+    "neural_shadow": "sha256:aca28972625b23664f2581b661b13275f459df4752f43f7d8a2d093a34232469",
+    "non_equivalence": "sha256:cc179c4954b1a6bfe91e7f2f1976f48cd0d0a248ad5360e308b94b9b197fb58b",
+    "outcome_eval": "sha256:bc02bccac25140e2633833992b83d73e25dd0216a028233cfecf23135b573b12",
+    "output_format_parity": "sha256:e3d73fd1b99d7f04422dfbc5dc601075557af48cfee1955bcb54054517b738aa",
+    "paraphrase_invariance": "sha256:5cae941f5e952be7a496654e5a2355e7591e1eab54eb937968b88d1da9abd5d9"
+  },
+  "manifest_version": "1",
+  "suite_hash": "sha256:64be828f86a584f0581be403e36adea18f708060f3a08e49f8eac6007da96671"
+}

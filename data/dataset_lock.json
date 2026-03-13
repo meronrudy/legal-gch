@@ -1,0 +1,63 @@
+{
+  "data_root": "/Volumes/128/legal-gch/data",
+  "datasets": {
+    "case_hold": {
+      "splits": {
+        "test": {
+          "hash": "sha256:07c90868b7da4ea1fd0ca8fdbef746c828bd4862adf81c263bffa72894fed547",
+          "rows": 3600
+        },
+        "train": {
+          "hash": "sha256:6a495f0dbea29fd43eb2f8212c4bfb3d9f1b5d70630854ce62703488baf3a627",
+          "rows": 45000
+        },
+        "validation": {
+          "hash": "sha256:fd1fa8ac8d4d038a101632824eebfe3ca93e02547bb62e1fb3688a6c8087a3b1",
+          "rows": 3900
+        }
+      },
+      "task_hash": "sha256:9e1419cb2ef691ac43a3e90dc3671b65582abb67a6363fc5ef02be4d320018a1"
+    },
+    "ecthr_a": {
+      "splits": {
+        "test": {
+          "hash": "sha256:67e7931ad20e06b0c7b726576404730d46dda3bc19e033c71c52a7cdd204e7ce",
+          "rows": 1000
+        },
+        "train": {
+          "hash": "sha256:cfd3839915c09d702ca4eb1abc2e245cbcebf90611b21424261ec16109706648",
+          "rows": 9000
+        },
+        "validation": {
+          "hash": "sha256:3a9df705d074a2be056ea220cfff5c9761ed55ba64288e828e118102eb7f8a64",
+          "rows": 1000
+        }
+      },
+      "task_hash": "sha256:6fd7836d0851bed8427ace92cc73d6f59032901021a82d0596f0909fefcfb779"
+    },
+    "ledgar": {
+      "splits": {
+        "test": {
+          "hash": "sha256:f7a8061639e50090d813147f0060c6be674893e758806a7bf8ffcb8fb7b832f9",
+          "rows": 10000
+        },
+        "train": {
+          "hash": "sha256:09755b8a87dce34f4d5edfdcb3f50b1a8bf386aa622657db493609543b40b8ed",
+          "rows": 60000
+        },
+        "validation": {
+          "hash": "sha256:4aa23ad498c7203ed00b63df0dd7b7d78c78213170f21be364a2ae305c2d6117",
+          "rows": 10000
+        }
+      },
+      "task_hash": "sha256:a1ff8ccee161fdd630044f8cc6f8c2c401835bf3117a04104684d63504285145"
+    }
+  },
+  "fixtures": {
+    "hash": "sha256:f1708f01601d9162c0a68db761c5491ae5b92321ef3bde15ad1cce9a4f7f9536",
+    "path": "/Volumes/128/legal-gch/demos/fixtures"
+  },
+  "generated_at": "2026-03-13T08:16:27.824176+00:00",
+  "lock_hash": "sha256:c59d9ec40567eb78783a929b856237876a4ec7b0b08b87a8dcdd11b582d91ad9",
+  "schema_version": "1"
+}

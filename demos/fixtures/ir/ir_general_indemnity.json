@@ -1,0 +1,28 @@
+{
+  "jurisdiction": "GENERAL",
+  "atoms": [
+    {
+      "id": "gen_ind_1",
+      "actor": "Supplier",
+      "modality": "MUST",
+      "action": "indemnify",
+      "object": "direct_losses",
+      "recipient": "Customer",
+      "trigger": "OCCURRENCE",
+      "deadline": {
+        "DURATION": 30
+      },
+      "exceptions": [],
+      "scope_defined_terms": [],
+      "evidence_list": [],
+      "conf_info": null,
+      "clauses": []
+    }
+  ],
+  "defs": [
+    [
+      "direct_losses",
+      "financial losses directly caused by breach"
+    ]
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "deterministic": true,
+  "error_count": 4,
+  "errors": [
+    {
+      "details": {
+        "missing": [
+          "defs"
+        ]
+      },
+      "deterministic": true,
+      "error_class": "validation",
+      "error_code": "IR_MISSING_FIELDS",
+      "message": "IR missing required fields",
+      "semantic_fingerprint": "sha256:2e76c36ad372a9ff9813050ace1d4f817210e77ada4134ded42561a05083d0c0"
+    },
+    {
+      "details": {
+        "processing_id": "missing"
+      },
+      "deterministic": true,
+      "error_class": "request",
+      "error_code": "MISSING_PROCESSING_ID",
+      "message": "Processing ID not found",
+      "semantic_fingerprint": "sha256:2e76c36ad372a9ff9813050ace1d4f817210e77ada4134ded42561a05083d0c0"
+    },
+    {
+      "details": {
+        "tenant_id": "unknown"
+      },
+      "deterministic": true,
+      "error_class": "auth",
+      "error_code": "UNAUTHORIZED_TENANT",
+      "message": "Unauthorized tenant access",
+      "semantic_fingerprint": "sha256:2e76c36ad372a9ff9813050ace1d4f817210e77ada4134ded42561a05083d0c0"
+    },
+    {
+      "details": {
+        "tampered": true
+      },
+      "deterministic": true,
+      "error_class": "verification",
+      "error_code": "CERTIFICATE_TAMPERED",
+      "message": "Certificate failed verification",
+      "semantic_fingerprint": "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477"
+    }
+  ],
+  "semantic_fingerprint": "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477"
+}

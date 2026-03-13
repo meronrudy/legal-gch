@@ -1,0 +1,22 @@
+{
+  "invalid_ir_error": {
+    "details": {
+      "missing": [
+        "defs"
+      ]
+    },
+    "deterministic": true,
+    "error_class": "validation",
+    "error_code": "IR_MISSING_FIELDS",
+    "message": "IR missing required fields",
+    "semantic_fingerprint": "sha256:2e76c36ad372a9ff9813050ace1d4f817210e77ada4134ded42561a05083d0c0"
+  },
+  "invalid_ir_hash": "sha256:2e76c36ad372a9ff9813050ace1d4f817210e77ada4134ded42561a05083d0c0",
+  "invalid_ir_ok": false,
+  "semantic_fingerprints": [
+    "sha256:41672313e6328dc2ccc366cf5b33de8d0bc8f7ba8b85a0f9e29b3e66aa580f68",
+    "sha256:2e76c36ad372a9ff9813050ace1d4f817210e77ada4134ded42561a05083d0c0"
+  ],
+  "valid_ir_hash": "sha256:aabe0cf8f25139828fd6aeeae7d1195d9eb0672dd68b2b2019ad54b21ce63f68",
+  "valid_ir_ok": true
+}

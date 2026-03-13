@@ -1,0 +1,44 @@
+{
+  "certificate": {
+    "assumptions": [],
+    "coq_ir_definition": "Definition specific_ir_atoms : list atom := nil.\n\nDefinition specific_ir_defs : definitions := nil.\n\nDefinition specific_ir : normative_ir := mk_normative_ir specific_ir_atoms specific_ir_defs GENERAL.",
+    "coq_theorem": "\nTheorem outcome_invariance_for_ir_01b8bc0a :\n  forall s t1 t2,\n    In t1 (renderer specific_ir) ->\n    In t2 (renderer specific_ir) ->\n    evaluate_opt (parser_with_registry (specific_ir :: nil) t1) s =\n    evaluate_opt (parser_with_registry (specific_ir :: nil) t2) s.\n",
+    "coq_version": "The Coq Proof Assistant, version 8.13.2 (January 2025)",
+    "generated_at": "2026-03-08T18:45:35.396736+00:00",
+    "ir": {
+      "atoms": [],
+      "defs": [],
+      "jurisdiction": "GENERAL"
+    },
+    "ir_hash": "01b8bc0a336f94762a5af022b705e6bd738741c928531ceabad195066b3b3525",
+    "proof_artifact_hash": "sha256:002889d8a2d229232c160b7e5297444ca6230a9837856ab19a41d21ab279b9f2",
+    "proof_script": "\n  intros s t1 t2 H1 H2.\n  apply outcome_invariance_singleton; assumption.\n",
+    "schema_version": "2.0",
+    "semantic_fingerprint": "sha256:01b8bc0a336f94762a5af022b705e6bd738741c928531ceabad195066b3b3525",
+    "theorem_name": "outcome_invariance_for_ir_01b8bc0a",
+    "theorem_statement": "For any scenario s and renderer outputs t1,t2 of specific_ir, evaluation through parser_with_registry [specific_ir] is invariant.",
+    "toolchain_manifest": {
+      "coq_dir": "/Volumes/128/legal-gch/0-kernel/3-proofs",
+      "coqc_executable": "coqc",
+      "q_args": [
+        "-Q",
+        "/Volumes/128/legal-gch/0-kernel/1-core",
+        "kernel.core",
+        "-Q",
+        "/Volumes/128/legal-gch/0-kernel/2-evaluation",
+        "kernel.evaluation",
+        "-Q",
+        "/Volumes/128/legal-gch/0-kernel/3-proofs",
+        "kernel.proofs"
+      ],
+      "strict_mode": false
+    },
+    "verification_trace_id": "trace-fc2bb3a38f4f2226",
+    "verified": true,
+    "witnesses": [
+      "CertIR_01b8bc0a.v"
+    ]
+  },
+  "package_version": "1",
+  "signature": null
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "supported_schema_versions": [
+    "2.0"
+  ],
+  "fixtures": [
+    {
+      "name": "cert_data",
+      "path": "6-processing/neural/cert_data.json",
+      "expected_schema_supported": true,
+      "expected_verified": true
+    },
+    {
+      "name": "certificate_wrapper",
+      "path": "6-processing/neural/certificate.json",
+      "expected_schema_supported": true,
+      "expected_verified": true
+    },
+    {
+      "name": "cert_tampered",
+      "path": "6-processing/neural/cert_tampered.json",
+      "expected_schema_supported": true,
+      "expected_verified": false
+    },
+    {
+      "name": "cert_multi_version",
+      "path": "6-processing/neural/cert_multi_version.json",
+      "expected_schema_supported": false,
+      "expected_verified": false
+    }
+  ]
+}

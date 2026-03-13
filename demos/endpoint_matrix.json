@@ -1,0 +1,16 @@
+{
+  "routes": {
+    "GET /": ["api_ui_smoke"],
+    "POST /tenants": ["failure_semantics"],
+    "GET /tenants": ["failure_semantics"],
+    "POST /auth/register": ["api_ui_smoke"],
+    "POST /auth/login": ["api_ui_smoke"],
+    "POST /api/upload-text": ["api_ui_smoke"],
+    "POST /api/process/{processing_id}": ["api_ui_smoke"],
+    "GET /api/results/{processing_id}/{artifact}": ["api_ui_smoke"],
+    "GET /api/results/{processing_id}/ir": ["api_ui_smoke"],
+    "GET /api/results/{processing_id}/outcome": ["api_ui_smoke"],
+    "GET /api/results/{processing_id}/realized-text": ["api_ui_smoke"],
+    "GET /api/results/{processing_id}/certificate": ["api_ui_smoke"]
+  }
+}

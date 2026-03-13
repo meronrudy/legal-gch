@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated Coq artifacts
+0-kernel/**/*.vo
+0-kernel/**/*.vos
+0-kernel/**/*.vok
+0-kernel/**/*.glob
+0-kernel/**/.*
+0-kernel/3-proofs/CertIR_*.v
+
+# Runtime artifacts
+*.db
+*.sqlite
+*.sqlite3

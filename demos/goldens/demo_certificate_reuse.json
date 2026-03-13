@@ -1,0 +1,25 @@
+{
+  "certificate_hash": "sha256:bb8445a510a04111b4eb2c8a32c90bbf368b9bbbb3f61274540e267cf11f3dee",
+  "proofs_verified": true,
+  "reuse_decisions": [
+    {
+      "allowed": true,
+      "reason": "SEMANTIC_EQUIVALENT",
+      "semantic_fingerprint": "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477",
+      "variant": "paraphrase_variant"
+    },
+    {
+      "allowed": true,
+      "reason": "SEMANTIC_EQUIVALENT",
+      "semantic_fingerprint": "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477",
+      "variant": "formatting_variant"
+    },
+    {
+      "allowed": false,
+      "reason": "SEMANTIC_MISMATCH",
+      "semantic_fingerprint": "sha256:76122696e91e8c337cda19b891a8f0b1725a30e3a47caf959d33650bda95309c",
+      "variant": "semantic_change"
+    }
+  ],
+  "semantic_fingerprint": "sha256:e05fcb69d258597c6c94d31dfc6c1ced80e0b55363b8db8e2ff62f9030980477"
+}
