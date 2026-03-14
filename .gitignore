@@ -15,3 +15,21 @@ __pycache__/
 *.db
 *.sqlite
 *.sqlite3
+
+# Large datasets and model artifacts
+6-processing/neural/models/
+6-processing/neural/datasets/
+data/case_hold/
+data/ecthr_a/
+data/ledgar/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.tflite
+
+# Test/benchmark artifacts and OS cruft
+.benchmarks/
+pytest-of-*/
+.DS_Store
